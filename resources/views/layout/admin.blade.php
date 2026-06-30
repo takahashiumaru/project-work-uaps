@@ -80,7 +80,7 @@
                 <div class="app-brand demo">
                     <a href="{{ route('home') }}" class="app-brand-link">
                         <span class="app-brand-logo demo">
-                            <img src="{{ asset('storage/aps.jpeg') }}" alt="Logo" width="75">
+                            <img src="{{ asset('storage/aps_mini.png') }}" alt="Logo" width="120">
                         </span>
                         <!-- <span class="app-brand-text demo menu-text fw-bolder ms-2">Sneat</span> -->
                     </a>
@@ -473,6 +473,7 @@
         setInterval(updateDateTime, 1000);
     </script>
 
+    @include('sweetalert::alert')
     @yield('scripts')
 </body>
 

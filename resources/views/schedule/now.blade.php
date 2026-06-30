@@ -220,7 +220,7 @@
                             </div>
                         </div>
                         
-                        @if(auth()->user()->role == 'Leader Apron' || in_array(auth()->user()->role, ['SPV Bge','SPV Apron']))
+                        @if(auth()->user()->role == 'Leader Apron' || in_array(auth()->user()->role, ['SPV Bge','SPV Apron', 'Admin']))
                         <label class="switch">
                             <input type="checkbox"
                                 class="attendance-toggle"

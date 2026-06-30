@@ -411,7 +411,7 @@ class ScheduleController extends Controller
 
     public function show(): View
     {
-        if (!in_array(Auth::user()->role, ['SPV Bge', 'SPV Apron'])) {
+        if (!in_array(Auth::user()->role, ['SPV Bge', 'SPV Apron', 'Admin'])) {
             abort(403, 'Anda tidak memiliki akses ke halaman ini.');
         }
 

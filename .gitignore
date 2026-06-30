@@ -1,9 +1,5 @@
 /.phpunit.cache
 /node_modules
-/public/build
-/public/hot
-/storage/*.key
-/storage/pail
 .env
 .env.backup
 .env.production
