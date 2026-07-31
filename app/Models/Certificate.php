@@ -50,6 +50,11 @@ class Certificate extends Model
         return !$this->is_expired && $this->remaining_days <= self::EXPIRING_SOON_THRESHOLD_DAYS;
     }
 
+    public function getIsExpiringAttribute(): bool
+    {
+        return $this->is_expiring_soon;
+    }
+
     public function getRemainingDaysAttribute(): int
     {
         if ($this->end_date->isPast()) {
