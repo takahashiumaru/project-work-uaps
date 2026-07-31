@@ -18,7 +18,7 @@ use App\Http\Controllers\ReportController;
 Route::resource('users', UserController::class)->middleware('auth');
 Route::resource('user-aprons', UserController::class)->middleware('auth');
 Route::resource('flights', FlightController::class)->middleware('auth');
-Route::resource('schedule', scheduleController::class)->middleware('auth');
+Route::resource('schedule', ScheduleController::class)->except(['update', 'edit'])->middleware('auth');
 Route::resource('shift', ShiftController::class)->middleware('auth');
 
 // API
@@ -33,7 +33,7 @@ Route::get('/forgot-password', [LoginController::class, 'showForgotPasswordForm'
 Route::post('/forgot-password', [LoginController::class, 'sendForgotPassword'])->name('forgot.password.send');
 Route::post('/forgot-password/verify', [LoginController::class, 'verifyForgotPassword'])->name('forgot.password.verify');
 Route::get('/forgot-password/change', [LoginController::class, 'showChangePasswordForm'])->name('change.password.form');
-Route::post('/forgot-password/change', [LoginController::class, 'changePassword'])->name('change.password');
+Route::post('/forgot-password/change', [LoginController::class, 'changePassword'])->name('forgot.password.change');
 Route::post('/resend-otp', [LoginController::class, 'resendOtp'])->name('resend.otp');
 
 Route::get('home', [HomeController::class, 'index'])->name('home')->middleware('auth');
@@ -43,7 +43,6 @@ Route::get('actionlogout', [LoginController::class, 'actionlogout'])->name('acti
 
 Route::get('/change-password', [LoginController::class, 'showChangePasswordForm'])->name('change.password')->middleware('auth');
 Route::post('/update-password', [LoginController::class, 'updatePassword'])->name('update.password');
-Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
 Route::post('/update-photo/{userId}', [UserController::class, 'updatePhoto'])->name('user.updatePhoto');
 Route::put('/reset-password/{id}', [UserController::class, 'resetPassword'])->name('user.resetPassword');
 Route::get('/apron', [UserController::class, 'indexApron'])->name('users.apron');
@@ -61,7 +60,6 @@ Route::put('/pas/update/{user}', [UserController::class, 'PASUpdate'])->name('us
 Route::get('/profile/{id}', [UserController::class, 'profile'])->name('users.profile');
 
 Route::get('/flight/{id}/users', [HomeController::class, 'getFlightUsers']);
-Route::post('/flights', [FlightController::class, 'store'])->name('flights.store');
 Route::get('/flights/{id}/details', [FlightController::class, 'getDetails'])->name('flights.details');
 
 Route::post('/schedule/auto-create', [ScheduleController::class, 'autoCreate'])->name('schedule.autoCreate');
@@ -74,7 +72,6 @@ Route::get('/schedule/edit/{id}', [ScheduleController::class, 'edit'])->name('sc
 Route::post('/schedule/update/{userId}/{date}', [ScheduleController::class, 'update'])->name('schedule.update');
 Route::post('/schedules/update-active', [ScheduleController::class, 'updateActive']);
 
-Route::put('/shifts/{shift}', [shiftController::class, 'update'])->name('shift.update');
 Route::middleware(['auth'])->group(function () {
     Route::get('/leaves/apply', [LeaveController::class, 'create'])->name('leaves.create');
     Route::post('/leaves', [LeaveController::class, 'store'])->name('leaves.store');
@@ -98,32 +95,13 @@ Route::get('/training/create', [AdminTrainingCertificateController::class, 'crea
 Route::get('/training/edit/{certificate}', [AdminTrainingCertificateController::class, 'edit'])->name('training.edit');
 Route::delete('/training/destroy/{certificate}', [AdminTrainingCertificateController::class, 'destroy'])->name('training.destroy');
 
-Route::get('admin/training/certificates', [AdminTrainingCertificateController::class, 'index'])->name('admin.training.certificates.index');
-Route::post('admin/training/certificates', [AdminTrainingCertificateController::class, 'store'])->name('admin.training.certificates.store');
-Route::get('admin/training/certificates/create', [AdminTrainingCertificateController::class, 'create'])->name('admin.training.certificates.create');
-Route::put('admin/training/certificates/{certificate}', [AdminTrainingCertificateController::class, 'update'])
-    ->name('admin.training.certificates.update');
-
 Route::middleware(['auth'])->group(function () {
-    Route::get('/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
-    Route::post('/attendance/check-in', [AttendanceController::class, 'checkIn'])->name('attendance.checkIn');
-    Route::post('/attendance/check-out', [AttendanceController::class, 'checkOut'])->name('attendance.checkOut');
-    Route::get('/attendance/history', [AttendanceController::class, 'history'])->name('attendance.history');
-});
-
-Route::middleware(['auth'])->group(function () {
-    // Rute Absensi Karyawan
-    // web.php
     Route::get('/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
     Route::get('/attendance/camera', [AttendanceController::class, 'camera'])->name('attendance.camera');
+    Route::post('/attendance/check-in', [AttendanceController::class, 'checkIn'])->name('attendance.checkIn');
+    Route::post('/attendance/check-out', [AttendanceController::class, 'checkOut'])->name('attendance.checkOut');
     Route::post('/attendance/process', [AttendanceController::class, 'process'])->name('attendance.process');
     Route::get('/attendance/history', [AttendanceController::class, 'history'])->name('attendance.history');
     Route::get('/attendance/export', [AttendanceController::class, 'export'])->name('attendance.export');
-
-
-    //rute absensi user
     Route::get('/attendance/reports', [AttendanceController::class, 'reportsIndex'])->name('attendance.reports');
-    // Jika ada fungsi export, bisa ditambahkan di sini:
-    // Route::get('/attendance/reports/export', [AttendanceController::class, 'exportReports'])->name('attendance.reports.export');
-    // --- END: Rute Laporan Absensi ---
 });

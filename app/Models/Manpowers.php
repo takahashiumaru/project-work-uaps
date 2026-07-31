@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class manpowers extends Model
+class Manpowers extends Model
 {
     use HasFactory;
 
@@ -21,6 +21,5 @@ class manpowers extends Model
         'shift_start',
         'shift_end',
         'break_time',
-
     ];
 }
